@@ -9,8 +9,8 @@ import { usePathname } from "next/navigation";
 const Sidebar = () => {
   const pathname = usePathname();
   return (
-    <section className="w-fit flex-col flex justify-between bg-dark-1 pt-28 p-6 text-white max-sm:hidden lg:w-[264px]">
-      <div className="flex- flex-col gap-6">
+    <section className="w-fit sticky left-0 top-0 h-screen flex-col flex justify-between bg-dark-1 pt-28 p-6 text-white max-sm:hidden lg:w-[264px]">
+      <div className="flex flex-col gap-6">
         {SIDEBAR__LINKS.map((link) => {
           const isActive = pathname === link.route;
           return (
@@ -27,7 +27,9 @@ const Sidebar = () => {
                 height={20}
                 width={20}
               />
-              <p className="font-semibold text-xl max-lg:hidden">{link.label}</p>
+              <p className="font-semibold text-xl max-lg:hidden">
+                {link.label}
+              </p>
             </Link>
           );
         })}
