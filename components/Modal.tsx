@@ -10,7 +10,7 @@ interface ModalPropsType {
   classname?: string;
   handleClick?: () => void;
   children?: React.ReactNode;
-  buttonText: string;
+  buttonText?: string;
   image?: string;
   buttonIcon?: string;
 }

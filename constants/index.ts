@@ -11,7 +11,7 @@ export const SIDEBAR__LINKS = [
     },
     {
         label : "Previous",
-        route : "/prvious",
+        route : "/previous",
         imgUrl : "/icons/previous.svg"
     },
     {
