@@ -4,14 +4,46 @@ import { useState } from "react";
 import MeetingType from "./MeetingType";
 import { useRouter } from "next/navigation";
 import Modal from "./Modal";
+import { Call, useStreamVideoClient } from "@stream-io/video-react-sdk";
+import { useUser } from "@clerk/nextjs";
+import { log } from "console";
 
 const MeetingTypeList = () => {
   const router = useRouter();
   const [meetingState, setMeetingState] = useState<
     "isInstantMeeting" | "isJoiningMeeting" | "isScheduleMeeting" | undefined
   >();
+  const [values, setValues] = useState({
+    dateTime: new Date(),
+    description: "",
+    link: "",
+  });
+  const [callDetails, setCallDetails] = useState<Call>();
 
-  const createMeeting = () => {};
+  const client = useStreamVideoClient();
+  const { user } = useUser();
+  const createMeeting = async () => {
+    if (!client || !user) return;
+    try {
+      const id = crypto.randomUUID();
+      const call = client.call("default", id);
+      if (!call) throw new Error("Failed to create call");
+      const startsAt =
+        values.dateTime.toISOString() || new Date(Date.now()).toISOString();
+      const description = values.description || "Instant Meeting";
+ 
+      await call.getOrCreate({
+        data: { starts_at: startsAt, custom: { description } },
+      });
+      setCallDetails(call);
+      if (!values.description) {
+        console.log(call.id)
+        router.push(`/meeting/${call.id}`);
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  };
   return (
     <section className=" w-full grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-4">
       <MeetingType
