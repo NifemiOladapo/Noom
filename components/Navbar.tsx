@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import MobileNav from "./Mobilenav";
+import { SignedIn, UserButton } from "@clerk/nextjs";
 
 const Navbar = () => {
   return (
@@ -16,9 +17,9 @@ const Navbar = () => {
           Noom
         </p> */}
       </Link>
-      {
-        // clerk user button
-      }
+      <SignedIn>
+        <UserButton />
+      </SignedIn>
       <MobileNav />
     </nav>
   );

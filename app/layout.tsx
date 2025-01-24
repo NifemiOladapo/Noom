@@ -1,3 +1,4 @@
+import { ClerkProvider } from "@clerk/nextjs";
 import "./globals.css";
 
 export default function RootLayout({
@@ -7,7 +8,9 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className="bg-dark-2">{children}</body>
+      <ClerkProvider>
+        <body className="bg-dark-2">{children}</body>
+      </ClerkProvider>
     </html>
   );
 }
