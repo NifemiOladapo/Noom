@@ -1,6 +1,14 @@
 import { ClerkProvider } from "@clerk/nextjs";
 import "./globals.css";
 
+import "@stream-io/video-react-sdk/dist/css/styles.css";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "NOOM",
+  description: "Video Calling App",
+};
+
 export default function RootLayout({
   children,
 }: {
