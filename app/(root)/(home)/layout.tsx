@@ -2,6 +2,13 @@ import Navbar from "@/components/Navbar";
 import Sidebar from "@/components/Sidebar";
 import { ReactNode } from "react";
 
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "NOOM",
+  description: "Video Calling App",
+};
+
 const HomeLayout = ({ children }: { children: ReactNode }) => {
   return (
     <main className="">
