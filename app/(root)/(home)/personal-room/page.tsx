@@ -55,7 +55,7 @@ const PersonalRoom = () => {
 
   const meetingLink = process.env.NEXT_PUBLIC_BASE_URL
     ? `${process.env.NEXT_PUBLIC_BASE_URL}/meeting/${meetingId}?personal=true`
-    : `localhost:3000/meeting/${meetingId}?personal=true`;
+    : `https://nifnix-noom.netlify.app/meeting/${meetingId}?personal=true`;
 
   return (
     <section className="flex size-full flex-col gap-10 text-white">

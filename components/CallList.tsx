@@ -95,7 +95,7 @@ const CallList = ({ type }: { type: "ended" | "upcoming" | "recordings" }) => {
               type === "recordings"
                 ? (meeting as CallRecording).url
                 : `${
-                    process.env.NEXT__PUBLIC__BASE__URL || `localhost:3000`
+                    process.env.NEXT__PUBLIC__BASE__URL || `https://nifnix-noom.netlify.app`
                   }/meeting/${(meeting as Call).id}`
             }
             buttonText={type === "recordings" ? "Play" : "Start"}

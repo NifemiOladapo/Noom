@@ -49,7 +49,7 @@ const MeetingTypeList = () => {
   };
 
   const meetingLink = `${
-    process.env.NEXT__PUBLIC__BASE__URL || "localhost:3000"
+    process.env.NEXT__PUBLIC__BASE__URL || "https://nifnix-noom.netlify.app"
   }/meeting/${callDetails?.id}`;
 
   return (
