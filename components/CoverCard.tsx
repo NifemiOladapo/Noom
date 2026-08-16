@@ -1,6 +1,7 @@
+"use client";
+
 import { useGetCalls } from "@/hooks/useGetCalls";
 import { Call } from "@stream-io/video-client/dist/src/Call";
-import { CallRecording } from "@stream-io/video-client/dist/src/gen/coordinator";
 
 const CoverCard = () => {
   const now = new Date();
