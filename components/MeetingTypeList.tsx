@@ -6,7 +6,6 @@ import { useRouter } from "next/navigation";
 import Modal from "./Modal";
 import { Call, useStreamVideoClient } from "@stream-io/video-react-sdk";
 import { useUser } from "@clerk/nextjs";
-import { log } from "console";
 import ReactDatePicker from "react-datepicker";
 import { Input } from "./ui/input";
 
