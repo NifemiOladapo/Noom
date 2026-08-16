@@ -1,7 +1,7 @@
 "use client";
 
 import { useGetCalls } from "@/hooks/useGetCalls";
-import { Call } from "@stream-io/video-client/dist/src/Call";
+import { Call } from "@stream-io/video-react-sdk";
 
 const CoverCard = () => {
   const now = new Date();
@@ -19,7 +19,7 @@ const CoverCard = () => {
     <div className="w-full bg-cover bg-heroImg h-[280px] rounded-md">
       <div className="flex h-full flex-col justify-between max-lg:p-8 max-md:px-5 max-md:py-8 lg:p-11">
         <h2 className="glassmorphism  rounded py-2 text-center text-base max-w-[270px] font-normal">
-          Upcoming Meeting at:{" "}
+          Upcoming Meeting at:
           {(upcomingCalls[0] as Call).state?.startsAt?.toLocaleString()}
         </h2>
         <div className="flex flex-col gap-2">
