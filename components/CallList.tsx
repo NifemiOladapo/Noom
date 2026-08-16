@@ -43,7 +43,7 @@ const CallList = ({ type }: { type: "ended" | "upcoming" | "recordings" }) => {
     const fetchRecordings = async () => {
       try {
         const callData = await Promise.all(
-          callRecordings.map((meeting) => meeting.queryRecordings())
+          callRecordings.map((meeting) => meeting.queryRecordings()),
         );
         const recordings = callData
           .filter((call) => call.recordings.length > 0)
@@ -72,8 +72,8 @@ const CallList = ({ type }: { type: "ended" | "upcoming" | "recordings" }) => {
               type === "ended"
                 ? "/icons/previous.svg"
                 : type === "upcoming"
-                ? "/icons/upcomings.svg"
-                : "/icons/recordings.svg"
+                  ? "/icons/upcomings.svg"
+                  : "/icons/recordings.svg"
             }
             title={
               (meeting as Call).state?.custom?.description?.substring(0, 26) ||
@@ -95,7 +95,8 @@ const CallList = ({ type }: { type: "ended" | "upcoming" | "recordings" }) => {
               type === "recordings"
                 ? (meeting as CallRecording).url
                 : `${
-                    process.env.NEXT__PUBLIC__BASE__URL || `https://nifnix-noom.netlify.app`
+                    process.env.NEXT__PUBLIC__BASE__URL ||
+                    `https://nifnix-noom.netlify.app`
                   }/meeting/${(meeting as Call).id}`
             }
             buttonText={type === "recordings" ? "Play" : "Start"}
