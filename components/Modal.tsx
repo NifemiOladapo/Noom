@@ -37,14 +37,14 @@ const Modal = ({
         <h1
           className={cn(
             "text-3xl text-center font-bold leading-[4px2]",
-            classname
+            classname,
           )}
         >
           {title}
         </h1>
         {children}
         <button
-          className="bg-blue-1 p-2 focus-visible:ring-0 focus-visible:ring-offset-0 flex items-center justify-center"
+          className="bg-blue-1 p-2 focus-visible:ring-0 focus-visible:ring-offset-0 flex items-center justify-center gap-4"
           onClick={handleClick}
         >
           {buttonIcon && (
