@@ -21,7 +21,7 @@ const CoverCard = () => {
       <div className="flex h-full flex-col justify-between max-lg:p-8 max-md:px-5 max-md:py-8 lg:p-11">
         {upcomingCalls[0] && (
           <h2 className="glassmorphism  rounded py-2 text-center text-base max-w-[270px] font-normal">
-            Upcoming Meeting at:
+            Upcoming Meeting at:{" "}
             {upcomingCalls[0]?.state.startsAt?.toLocaleTimeString()}
           </h2>
         )}

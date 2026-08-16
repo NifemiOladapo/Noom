@@ -85,7 +85,7 @@ const CallList = ({ type }: { type: "ended" | "upcoming" | "recordings" }) => {
               (meeting as CallRecording).start_time.toLocaleString()
             }
             isPreviousMeeting={type === "ended"}
-            buttonIcon1={type === "recordings" ? "/icons/play.svg" : undefined}
+            buttonIcon1={type === "recordings" ? "/icons/recordings.svg" : undefined}
             handleClick={
               type === "recordings"
                 ? () => router.push(`${(meeting as CallRecording).url}`)

@@ -44,7 +44,7 @@ const Modal = ({
         </h1>
         {children}
         <button
-          className="bg-blue-1 p-2 focus-visible:ring-0 focus-visible:ring-offset-0"
+          className="bg-blue-1 p-2 focus-visible:ring-0 focus-visible:ring-offset-0 flex items-center"
           onClick={handleClick}
         >
           {buttonIcon && (
