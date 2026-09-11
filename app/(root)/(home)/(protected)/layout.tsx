@@ -5,9 +5,5 @@ export default async function ProtectedLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  return (
-    <main>
-      <StreamVideoProvider>{children}</StreamVideoProvider>
-    </main>
-  );
+  return <main>{children}</main>;
 }
