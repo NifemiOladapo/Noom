@@ -13,7 +13,7 @@ export const StreamVideoProvider = ({ children }: { children: ReactNode }) => {
   const { user, isLoaded } = useUser();
 
   useEffect(() => {
-    if (!isLoaded || !user) return;
+    // if (!isLoaded || !user) return;
     if (!apiKey) throw new Error("Stream API key missing");
 
     const client = new StreamVideoClient({
