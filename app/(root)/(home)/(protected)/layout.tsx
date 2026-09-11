@@ -1,11 +1,13 @@
+import StreamVideoProvider from "@/providers/StreamClientProvider";
+
 export default async function ProtectedLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <div>
-      {children}
-    </div>
+    <main>
+      <StreamVideoProvider>{children}</StreamVideoProvider>
+    </main>
   );
 }
