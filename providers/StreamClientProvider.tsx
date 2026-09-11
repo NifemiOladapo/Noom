@@ -16,7 +16,7 @@ export const StreamVideoProvider = ({ children }: { children: ReactNode }) => {
     // if (!isLoaded || !user) return;
     if (!apiKey) throw new Error("Stream API key missing");
 
-    const client = new StreamVideoClient({
+    const client:any = new StreamVideoClient({
       apiKey,
       user: {
         id: user?.id,
